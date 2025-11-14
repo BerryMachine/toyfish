@@ -6,14 +6,16 @@ def bogofish(board):
     board.push(move)
     return board
 
-if __name__ == "__main__":
+def play():
     board = chess.Board()
 
     for i in range(1000):
         print(f"Move {i+1}")
+        print(board, "\n")
         board = bogofish(board)
         if board.is_game_over():
             break
     
     print(f"Winner: {board.result()}")
-    print(board, "\n")
+
+play()
