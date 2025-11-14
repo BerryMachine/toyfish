@@ -2,9 +2,6 @@ import chess
 import random
 
 def bogofish(board):
-    if board.is_game_over():
-        return board
-    
     move = random.choice(list(board.legal_moves))
     board.push(move)
     return board
@@ -12,7 +9,11 @@ def bogofish(board):
 if __name__ == "__main__":
     board = chess.Board()
 
-    for i in range(10):
+    for i in range(1000):
         print(f"Move {i+1}")
         board = bogofish(board)
-        print(board, "\n")
+        if board.is_game_over():
+            break
+    
+    print(f"Winner: {board.result()}")
+    print(board, "\n")
